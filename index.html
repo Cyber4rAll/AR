@@ -86,16 +86,28 @@
       const loadingMessage = document.getElementById('loading-message');
       const arCanvasContainer = document.getElementById('ar-canvas-container');
 
+      const scene = document.querySelector('a-scene');
+
+      if (scene) {
+        // Prevent AR.js from starting immediately
+        scene.pause();
+        scene.style.visibility = 'hidden';
+      }
+
       startArButton.addEventListener('click', () => {
         loadingMessage.classList.remove('hidden');
-        
+
         setTimeout(() => {
-          placeholder.classList.add('ar-placeholder-hidden');
-          arCanvasContainer.classList.add('active');
-          
-          const scene = document.querySelector('a-scene');
-          const clonedScene = scene.cloneNode(true);
-          scene.parentNode.replaceChild(clonedScene, scene);
+          if (scene && scene.components.arjs) {
+            placeholder.classList.add('ar-placeholder-hidden');
+            arCanvasContainer.classList.add('active');
+            scene.style.visibility = 'visible';
+            scene.play();
+          } else {
+            loadingMessage.textContent = 'AR not supported on this device or browser. Please try a different one.';
+            loadingMessage.classList.remove('hidden');
+            startArButton.style.display = 'none';
+          }
         }, 500);
       });
     });
@@ -103,3 +115,4 @@
 
 </body>
 </html>
+```
