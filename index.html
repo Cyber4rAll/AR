@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AR-Fit: View in Your Space</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://raw.githack.com/AR-js-org/AR.js/dev/aframe/build/aframe-ar-nft.js"></script>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    .ar-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 10;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.5s ease-in-out;
+    }
+    .ar-placeholder-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .ar-canvas-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 5;
+      visibility: hidden;
+    }
+    .ar-canvas-container.active {
+      visibility: visible;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="ar-placeholder" class="ar-placeholder p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm mx-auto">
+      <h1 class="text-3xl font-bold text-gray-800 mb-4">AR-Fit</h1>
+      <p class="text-gray-600 mb-6">See how products fit in your space before you buy. This is a proof-of-concept for a single product.</p>
+      <button id="start-ar-button" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
+        Launch AR Viewer
+      </button>
+      <p id="loading-message" class="mt-4 text-sm text-gray-500 hidden">Loading AR experience...</p>
+    </div>
+  </div>
+
+  <div id="ar-canvas-container" class="ar-canvas-container">
+    <a-scene arjs="sourceType: webcam; trackingMethod: best; debugUIEnabled: false;">
+      <a-assets>
+        <a-asset-item id="my-chair" src="https://cdn.aframe.io/test-models/gltf/virtualcity/Bremer_HAFEN.gltf"></a-asset-item>
+      </a-assets>
+      <a-entity gltf-model="#my-chair" position="0 0.5 -1.5" scale="0.2 0.2 0.2"></a-entity>
+      <a-camera-static/>
+    </a-scene>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const startArButton = document.getElementById('start-ar-button');
+      const placeholder = document.getElementById('ar-placeholder');
+      const loadingMessage = document.getElementById('loading-message');
+      const arCanvasContainer = document.getElementById('ar-canvas-container');
+
+      startArButton.addEventListener('click', () => {
+        loadingMessage.classList.remove('hidden');
+        
+        setTimeout(() => {
+          placeholder.classList.add('ar-placeholder-hidden');
+          arCanvasContainer.classList.add('active');
+          
+          const scene = document.querySelector('a-scene');
+          const clonedScene = scene.cloneNode(true);
+          scene.parentNode.replaceChild(clonedScene, scene);
+        }, 500);
+      });
+    });
+  </script>
+
+</body>
+</html>
+```
