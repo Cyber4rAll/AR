@@ -11,6 +11,7 @@
     body {
       margin: 0;
       overflow: hidden;
+      font-family: 'Inter', sans-serif;
     }
     .ar-placeholder {
       position: absolute;
@@ -25,7 +26,6 @@
       flex-direction: column;
       z-index: 10;
       text-align: center;
-      font-family: 'Inter', sans-serif;
       transition: opacity 0.5s ease-in-out;
     }
     .ar-placeholder-hidden {
@@ -44,12 +44,22 @@
     .ar-canvas-container.active {
       visibility: visible;
     }
+    .card {
+      max-width: 90%;
+      padding: 2rem;
+      border-radius: 1rem;
+    }
+    @media (min-width: 640px) {
+      .card {
+        max-width: 28rem;
+      }
+    }
   </style>
 </head>
 <body>
 
   <div id="ar-placeholder" class="ar-placeholder p-4">
-    <div class="bg-white p-8 rounded-2xl shadow-xl max-w-sm mx-auto">
+    <div class="bg-white p-8 rounded-2xl shadow-xl card mx-auto">
       <h1 class="text-3xl font-bold text-gray-800 mb-4">AR-Fit</h1>
       <p class="text-gray-600 mb-6">See how products fit in your space before you buy. This is a proof-of-concept for a single product.</p>
       <button id="start-ar-button" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:bg-blue-700 transition-colors duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50">
@@ -93,4 +103,3 @@
 
 </body>
 </html>
-```
